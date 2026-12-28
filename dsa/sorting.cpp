@@ -1,3 +1,4 @@
+#include <algorithm>
 #include <iterator>
 #include <print>
 #include <vector>
@@ -14,9 +15,25 @@ auto bubbleSort(std::vector<T>& data) -> void {
   }
 }
 
+template <typename T>
+auto selectionSort(std::vector<T>& data) -> void {
+  for(auto it = std::begin(data); it != std::end(data); ++it){
+    std::iter_swap(it, std::min_element(it, std::end(data)));
+  }
+}
 auto main() -> int {
   auto data = std::vector<int>{4, 2, 7, 1, 3};
   std::println("Unsorted array: {}", data);
   bubbleSort(data);
   std::println("Sorted array: {}", data);
+
+  // Using std::sort from the standard library
+  std::ranges::sort(data);
+  std::println("Sorted array (using std::ranges::sort): {}", data);
+
+  // Using selection sort
+  selectionSort(data);
+  std::println("Sorted array (using selection sort): {}", data);
+
+  return 0;
 }
