@@ -21,6 +21,19 @@ auto selectionSort(std::vector<T>& data) -> void {
     std::iter_swap(it, std::min_element(it, std::end(data)));
   }
 }
+
+template <typename T>
+auto mergeSort(std::vector<T>& data) -> void {
+  if (data.size() <= 1) {
+    return;
+  }
+  auto mid = data.size() / 2;
+  auto left = std::vector<T>(data.begin(), data.begin() + mid);
+  auto right = std::vector<T>(data.begin() + mid, data.end());
+  mergeSort(left);
+  mergeSort(right);
+  std::merge(left.begin(), left.end(), right.begin(), right.end(), data.begin());
+}
 auto main() -> int {
   auto data = std::vector<int>{4, 2, 7, 1, 3};
   std::println("Unsorted array: {}", data);
@@ -34,6 +47,10 @@ auto main() -> int {
   // Using selection sort
   selectionSort(data);
   std::println("Sorted array (using selection sort): {}", data);
+
+  // Using merge sort
+  mergeSort(data);
+  std::println("Sorted array (using merge sort): {}", data);
 
   return 0;
 }
